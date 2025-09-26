@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, type FC } from "react";
-import { Mic, Square, Music, Play, RotateCw } from "lucide-react";
+import { Mic, Square, Play, RotateCw } from "lucide-react";
 import { getSongFromHumming } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,43 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import type { HummingToSongMatchOutput } from "@/ai/flows/humming-to-song-match";
 
 type Status = "idle" | "recording" | "loading" | "success" | "error";
+
+const MusicIcon3D: FC<{ className?: string }> = ({ className }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <defs>
+      <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style={{ stopColor: '#FDE047', stopOpacity: 1 }} />
+        <stop offset="100%" style={{ stopColor: '#F59E0B', stopOpacity: 1 }} />
+      </linearGradient>
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1"/>
+        <feOffset dx="1" dy="1" result="offsetblur"/>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="0.5"/>
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+    <g style={{ filter: 'url(#drop-shadow)' }}>
+      <path d="M9 18V5l12-2v13" stroke="url(#gold-gradient)" fill="url(#gold-gradient)" />
+      <circle cx="6" cy="18" r="3" stroke="#A16207" fill="#F59E0B" />
+      <circle cx="18" cy="16" r="3" stroke="#A16207" fill="#F59E0B" />
+    </g>
+  </svg>
+);
+
 
 export function HummingbirdApp() {
   const [status, setStatus] = useState<Status>("idle");
@@ -117,7 +154,7 @@ export function HummingbirdApp() {
 
   return (
     <div className="flex flex-col items-center justify-center text-center p-4 w-full max-w-md mx-auto">
-      <Music className="w-12 h-12 text-primary" />
+      <MusicIcon3D className="w-12 h-12" />
       <h1 className="font-headline text-4xl md:text-5xl font-bold mt-4 text-foreground">
         Hummingbird
       </h1>
@@ -231,4 +268,3 @@ const ErrorState: FC<{ onReset: () => void }> = ({ onReset }) => (
     </Button>
   </div>
 );
-
